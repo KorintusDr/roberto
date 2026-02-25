@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SPK Prioritas TIK · Diskominfo Jayapura</title>
+  <!-- Tailwind + Font Awesome -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- AOS (Animate on Scroll) Library -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    /* custom hover effect untuk setiap card */
+    .card-hover {
+      transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .card-hover:hover {
+      transform: translateY(-12px) scale(1.02);
+      box-shadow: 0 25px 35px -10px rgba(2, 84, 120, 0.25);
+    }
+    /* smooth scroll */
+    html { scroll-behavior: smooth; }
+    /* background subtle pattern */
+    .bg-grid {
+      background-image: radial-gradient(circle at 1px 1px, rgba(2, 132, 199, 0.05) 1px, transparent 0);
+      background-size: 40px 40px;
+    }
+    
+    /* === ANIMASI FLOATING UNTUK TOMBOL === */
+    @keyframes floatUpDown {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+    .btn-floating {
+      animation: floatUpDown 2.5s ease-in-out infinite;
+    }
+    .btn-floating:nth-child(2) {
+      animation-delay: 0.4s; /* stagger effect */
+    }
+    
+    /* === ANIMASI FLOATING CONTINUOUS UNTUK GAMBAR === */
+    @keyframes floatImage {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      25% { transform: translateY(-8px) rotate(0.5deg); }
+      50% { transform: translateY(0) rotate(0deg); }
+      75% { transform: translateY(-4px) rotate(-0.3deg); }
+    }
+    .img-floating {
+      animation: floatImage 6s ease-in-out infinite;
+      transform-origin: center;
+    }
+    
+    /* === ANIMASI PULSE LEMBAT UNTUK GAMBAR TENTANG === */
+    @keyframes pulseGentle {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.02) rotate(0.3deg); }
+    }
+    .img-pulse {
+      animation: pulseGentle 8s ease-in-out infinite;
+    }
+    
+    /* Loading state untuk gambar */
+    img { transition: opacity 0.3s ease; }
+    img.loading { opacity: 0.5; }
+  </style>
+</head>
+<body class="bg-slate-50 text-gray-800 font-sans antialiased bg-grid">
+
+  <!-- NAVBAR (tetap) -->
+  <nav class="sticky top-0 z-30 backdrop-blur-xl bg-white/80 border-b border-sky-100 shadow-sm">
+    <div class="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2" data-aos="fade-right" data-aos-duration="800">
+        <i class="fa-solid fa-tower-broadcast text-2xl text-sky-700"></i>
+        <span class="font-semibold text-lg text-sky-900">SPK<span class="text-sky-500">::</span>TIK</span>
+      </div>
+      <div class="hidden md:flex space-x-8 text-sm font-medium text-gray-600">
+        <a href="#home" class="hover:text-sky-700 transition">Home</a>
+        <a href="#metode" class="hover:text-sky-700 transition">Metode SAW</a>
+        <a href="#fitur" class="hover:text-sky-700 transition">Fitur</a>
+        <a href="#tentang" class="hover:text-sky-700 transition">Tentang</a>
+      </div>
+      <!-- Tombol Login di navbar untuk mobile/desktop -->
+      <!-- <a href="#login" class="bg-sky-600 text-white px-5 py-2 rounded-full text-sm font-semibold shadow-md hover:bg-sky-700 transition btn-floating" data-aos="fade-left" data-aos-duration="800">
+        <i class="fa-solid fa-right-to-bracket mr-1"></i> Login
+      </a> -->
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="relative max-w-7xl mx-auto px-6 pt-16 pb-24 md:pt-24 md:pb-32 flex flex-col md:flex-row items-center gap-12">
+      <!-- teks -->
+      <div class="flex-1 space-y-6" data-aos="fade-up" data-aos-duration="1000" data-aos-offset="200">
+        <span class="bg-sky-100 text-sky-800 text-sm font-semibold px-4 py-1 rounded-full inline-flex items-center gap-1">
+          <i class="fa-regular fa-compass"></i> Kabupaten Jayapura
+        </span>
+        <h1 class="text-4xl md:text-5xl font-extrabold leading-tight text-gray-900">
+          <span class="text-sky-700">SPK prioritas</span> program TIK berbasis metode SAW
+        </h1>
+        <p class="text-lg text-gray-600 max-w-xl">
+          Sistem pendukung keputusan untuk menentukan program teknologi informasi dan komunikasi paling strategis di lingkungan Diskominfo Jayapura.
+        </p>
+        <!-- Tombol dengan animasi floating continuous -->
+        <div class="flex flex-wrap gap-4 pt-4">
+          <a href="#login" class="bg-sky-600 text-white px-7 py-3 rounded-full font-semibold shadow-lg shadow-sky-200 hover:bg-sky-700 transition flex items-center gap-2 btn-floating">
+            <i class="fa-solid fa-right-to-bracket"></i> Login Sistem
+          </a>
+          <a href="#metode" class="border border-sky-300 text-sky-800 px-7 py-3 rounded-full font-semibold hover:bg-sky-50 transition flex items-center gap-2 btn-floating">
+            <i class="fa-regular fa-eye"></i> Cara kerja
+          </a>
+        </div>
+      </div>
+
+      <!-- Gambar dengan animasi entrance + continuous floating -->
+      <div class="flex-1 flex justify-center" data-aos="zoom-in-left" data-aos-duration="1200" data-aos-offset="200">
+        <img 
+          src="https://img.freepik.com/free-vector/hand-drawn-gathering-data-business-concept_23-2149171057.jpg" 
+          alt="Ilustrasi analisis data dan pengambilan keputusan TIK" 
+          class="w-full max-w-md drop-shadow-xl img-floating"
+          loading="lazy"
+          onerror="this.src='https://placehold.co/400x300/0ea5e9/ffffff?text=Ilustrasi+TIK&font=roboto'"
+        >
+      </div>
+    </section>
+
+    <!-- METODE SAW -->
+    <section id="metode" class="bg-white py-20 border-y border-sky-100">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center max-w-2xl mx-auto" data-aos="fade-down" data-aos-duration="900" data-aos-offset="150">
+          <h2 class="text-3xl md:text-4xl font-bold text-gray-900">Metode <span class="text-sky-700">Simple Additive Weighting</span></h2>
+          <p class="text-gray-600 mt-4 text-lg">Pendekatan multi-kriteria yang memberikan peringkat terbaik berdasarkan bobot dan nilai setiap program TIK.</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8 mt-16">
+          <!-- card 1: kriteria -->
+          <div class="bg-sky-50 rounded-3xl p-8 border border-sky-100 card-hover" 
+               data-aos="flip-left" data-aos-duration="1000" data-aos-offset="200" data-aos-once="false">
+            <div class="w-14 h-14 bg-sky-200 text-sky-800 rounded-2xl flex items-center justify-center text-3xl mb-6">
+              <i class="fa-solid fa-scale-balanced"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-3">1. Kriteria & Bobot</h3>
+            <p class="text-gray-600">Kami tentukan kriteria utama: dampak strategis, kebutuhan masyarakat, biaya, dan kesiapan infrastruktur. Masing-masing diberi bobot sesuai kebijakan Diskominfo.</p>
+          </div>
+          <!-- card 2: normalisasi -->
+          <div class="bg-sky-50 rounded-3xl p-8 border border-sky-100 card-hover" 
+               data-aos="flip-left" data-aos-duration="1000" data-aos-delay="150" data-aos-offset="200" data-aos-once="false">
+            <div class="w-14 h-14 bg-sky-200 text-sky-800 rounded-2xl flex items-center justify-center text-3xl mb-6">
+              <i class="fa-solid fa-chart-simple"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-3">2. Normalisasi matriks</h3>
+            <p class="text-gray-600">Nilai setiap alternatif (program) dinormalisasi agar antar kriteria sebanding. Proses matematis sederhana namun powerful.</p>
+          </div>
+          <!-- card 3: perankingan -->
+          <div class="bg-sky-50 rounded-3xl p-8 border border-sky-100 card-hover" 
+               data-aos="flip-left" data-aos-duration="1000" data-aos-delay="300" data-aos-offset="200" data-aos-once="false">
+            <div class="w-14 h-14 bg-sky-200 text-sky-800 rounded-2xl flex items-center justify-center text-3xl mb-6">
+              <i class="fa-solid fa-ranking-star"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-3">3. Perankingan akhir</h3>
+            <p class="text-gray-600">Hasil akhir adalah urutan prioritas program. Semakin tinggi skor, semakin layak didahulukan dalam perencanaan anggaran dan sumber daya.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- === SECTION BARU: FITUR SISTEM (menggantikan Prioritas) === -->
+    <section id="fitur" class="py-20 bg-gradient-to-b from-white to-sky-50">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up" data-aos-duration="900">
+          <span class="bg-sky-100 text-sky-800 text-sm font-semibold px-4 py-1 rounded-full inline-flex items-center gap-1 mb-4">
+            <i class="fa-solid fa-star"></i> Keunggulan Sistem
+          </span>
+          <h2 class="text-3xl md:text-4xl font-bold text-gray-900">Fitur Utama <span class="text-sky-700">SPK TIK</span></h2>
+          <p class="text-gray-600 mt-4 text-lg">Sistem ini dirancang untuk memudahkan proses pengambilan keputusan perencanaan program TIK di lingkungan Diskominfo Kabupaten Jayapura.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Fitur 1 -->
+          <div class="bg-white rounded-2xl p-6 shadow-lg border border-sky-100 card-hover" 
+               data-aos="fade-up" data-aos-duration="800" data-aos-offset="100">
+            <div class="w-12 h-12 bg-sky-100 text-sky-700 rounded-xl flex items-center justify-center text-xl mb-4">
+              <i class="fa-solid fa-user-shield"></i>
+            </div>
+            <h3 class="font-bold text-lg mb-2">Akses Terotorisasi</h3>
+            <p class="text-gray-600 text-sm">Login berbasis role: Admin, Verifikator, dan Viewer untuk keamanan data.</p>
+          </div>
+          <!-- Fitur 2 -->
+          <div class="bg-white rounded-2xl p-6 shadow-lg border border-sky-100 card-hover" 
+               data-aos="fade-up" data-aos-duration="800" data-aos-delay="100" data-aos-offset="100">
+            <div class="w-12 h-12 bg-sky-100 text-sky-700 rounded-xl flex items-center justify-center text-xl mb-4">
+              <i class="fa-solid fa-file-export"></i>
+            </div>
+            <h3 class="font-bold text-lg mb-2">Export Laporan</h3>
+            <p class="text-gray-600 text-sm">Unduh hasil perankingan dalam format PDF atau Excel untuk dokumentasi.</p>
+          </div>
+          <!-- Fitur 3 -->
+          <div class="bg-white rounded-2xl p-6 shadow-lg border border-sky-100 card-hover" 
+               data-aos="fade-up" data-aos-duration="800" data-aos-delay="200" data-aos-offset="100">
+            <div class="w-12 h-12 bg-sky-100 text-sky-700 rounded-xl flex items-center justify-center text-xl mb-4">
+              <i class="fa-solid fa-sliders"></i>
+            </div>
+            <h3 class="font-bold text-lg mb-2">Pengaturan Bobot</h3>
+            <p class="text-gray-600 text-sm">Fleksibel menyesuaikan bobot kriteria sesuai kebijakan tahunan.</p>
+          </div>
+          <!-- Fitur 4 -->
+          <div class="bg-white rounded-2xl p-6 shadow-lg border border-sky-100 card-hover" 
+               data-aos="fade-up" data-aos-duration="800" data-aos-delay="300" data-aos-offset="100">
+            <div class="w-12 h-12 bg-sky-100 text-sky-700 rounded-xl flex items-center justify-center text-xl mb-4">
+              <i class="fa-solid fa-history"></i>
+            </div>
+            <h3 class="font-bold text-lg mb-2">Riwayat Keputusan</h3>
+            <p class="text-gray-600 text-sm">Simpan dan bandingkan hasil perankingan dari periode sebelumnya.</p>
+          </div>
+        </div>
+
+        <!-- Banner CTA Login -->
+        <!-- <div class="mt-16 bg-sky-600 rounded-3xl p-8 md:p-12 text-center text-white" data-aos="zoom-in" data-aos-duration="1000">
+          <h3 class="text-2xl md:text-3xl font-bold mb-4">Siap Mengoptimalkan Perencanaan TIK?</h3>
+          <p class="text-sky-100 mb-8 max-w-2xl mx-auto">Masuk ke sistem untuk mengakses dashboard, input data program, dan lihat hasil analisis prioritas secara real-time.</p>
+          <a href="#login" class="bg-white text-sky-700 px-8 py-4 rounded-full font-bold shadow-xl hover:bg-sky-50 transition inline-flex items-center gap-2 btn-floating">
+            <i class="fa-solid fa-right-to-bracket"></i> Login Sekarang
+          </a>
+        </div> -->
+      </div>
+    </section>
+
+    <!-- TENTANG (dengan animasi scroll + continuous image animation) -->
+    <section id="tentang" class="py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-6 flex flex-col-reverse md:flex-row items-center gap-12">
+        <!-- gambar dengan animasi continuous pulse -->
+        <div class="flex-1 flex justify-center" data-aos="fade-right" data-aos-duration="1200" data-aos-offset="200">
+          <img 
+            src="https://img.freepik.com/premium-vector/business-team-meeting-table-with-laptop-documents-charts-potted-plants_123891-121169.jpg" 
+            alt="Tim digital bekerja bersama" 
+            class="w-full max-w-md img-pulse"
+            loading="lazy"
+            onerror="this.src='https://placehold.co/400x300/f0f9ff/0284c7?text=Tim+Digital&font=roboto'"
+          >
+        </div>
+        <div class="flex-1 space-y-6" data-aos="fade-left" data-aos-duration="1200" data-aos-offset="200">
+          <span class="text-sky-700 font-semibold text-sm uppercase tracking-wider">tentang sistem</span>
+          <h2 class="text-3xl md:text-4xl font-bold text-gray-900">Mendukung perencanaan TIK yang akuntabel</h2>
+          <p class="text-gray-600 text-lg">
+            Dinas Komunikasi dan Informatika Kabupaten Jayapura berkomitmen menyusun rencana program TIK berbasis data. Sistem Pendukung Keputusan (SPK) dengan metode SAW (Simple Additive Weighting) ini membantu tim teknis dan pimpinan dalam menentukan prioritas secara konsisten dan bebas konflik kepentingan.
+          </p>
+          <div class="flex items-center gap-4 pt-4">
+            <div class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-sky-600"></i> <span class="font-medium">Objektif & transparan</span></div>
+            <div class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-sky-600"></i> <span class="font-medium">Mudah diinterpretasi</span></div>
+          </div>
+          <!-- profile singkat -->
+          <div class="bg-sky-50 p-5 rounded-2xl flex items-center gap-4 mt-6 border border-sky-200 card-hover" 
+               data-aos="zoom-in" data-aos-duration="800" data-aos-offset="150">
+            <div class="w-14 h-14 rounded-full bg-sky-200 flex items-center justify-center text-sky-800 text-2xl">
+              <i class="fa-regular fa-building"></i>
+            </div>
+            <div>
+              <p class="font-semibold">Diskominfo Jayapura</p>
+              <p class="text-sm text-gray-500">Bidang e-Government & Persandian</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- === FOOTER BARU: Copyright & Informasi Diskominfo === -->
+  <footer class="bg-sky-900 text-white py-12 border-t border-sky-700">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid md:grid-cols-3 gap-8 mb-8">
+        <!-- Kolom 1: Identitas -->
+        <div>
+          <div class="flex items-center gap-2 mb-4">
+            <i class="fa-solid fa-tower-broadcast text-xl text-sky-300"></i>
+            <span class="font-bold text-lg">SPK::TIK</span>
+          </div>
+          <p class="text-sky-200 text-sm leading-relaxed">
+            Sistem Pendukung Keputusan Prioritas Program Teknologi Informasi dan Komunikasi<br>
+            Dinas Komunikasi dan Informatika Kabupaten Jayapura
+          </p>
+        </div>
+        <!-- Kolom 2: Kontak -->
+        <div>
+          <h4 class="font-semibold mb-4 text-sky-200">Kontak Kami</h4>
+          <ul class="space-y-2 text-sm text-sky-200">
+            <li class="flex items-start gap-2">
+              <i class="fa-regular fa-envelope mt-1"></i>
+              <span>kominfo@jayapurakab.go.id</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <i class="fa-solid fa-location-dot mt-1"></i>
+              <span>Jl. Raya Sentani, Kabupaten Jayapura, Papua</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <i class="fa-solid fa-phone mt-1"></i>
+              <span>(0967) 591234</span>
+            </li>
+          </ul>
+        </div>
+        <!-- Kolom 3: Tautan -->
+        <div>
+          <h4 class="font-semibold mb-4 text-sky-200">Tautan Cepat</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#home" class="text-sky-200 hover:text-white transition">Beranda</a></li>
+            <li><a href="#metode" class="text-sky-200 hover:text-white transition">Metode SAW</a></li>
+            <li><a href="#fitur" class="text-sky-200 hover:text-white transition">Fitur Sistem</a></li>
+            <li><a href="#tentang" class="text-sky-200 hover:text-white transition">Tentang</a></li>
+            <!-- <li><a href="#login" class="text-sky-200 hover:text-white transition flex items-center gap-1">
+              <i class="fa-solid fa-right-to-bracket"></i> Login
+            </a></li> -->
+          </ul>
+        </div>
+      </div>
+      
+      <!-- Divider -->
+      <div class="border-t border-sky-700 pt-6">
+        <div class="flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-sky-300">
+          <p>&copy; 2025 Dinas Komunikasi dan Informatika Kabupaten Jayapura. All rights reserved.</p>
+          <div class="flex items-center gap-4">
+            <span class="flex items-center gap-1">
+              <i class="fa-solid fa-code"></i> Developed by Roberto Giban
+            </span>
+            <span class="hidden md:inline">•</span>
+            <a href="https://jayapurakab.go.id" target="_blank" class="hover:text-white transition flex items-center gap-1">
+              <i class="fa-solid fa-globe"></i> jayapurakab.go.id
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- floating button to top -->
+  <button onclick="window.scrollTo({top:0,behavior:'smooth'})" 
+          class="fixed bottom-6 right-6 bg-white/90 backdrop-blur border border-sky-200 text-sky-800 w-12 h-12 rounded-full shadow-lg hover:bg-sky-100 transition flex items-center justify-center text-xl z-40"
+          aria-label="Kembali ke atas">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <!-- AOS initialization -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      once: false,
+      mirror: true,
+      duration: 900,
+      easing: 'ease-out-cubic',
+    });
+    
+    // Loading state 
+    document.querySelectorAll('img').forEach(img => {
+      img.classList.add('loading');
+      img.onload = () => img.classList.remove('loading');
+      img.onerror = () => img.classList.remove('loading');
+    });
+  </script>
+</body>
+</html>
